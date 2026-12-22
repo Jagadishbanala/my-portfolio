@@ -1,0 +1,25 @@
+{
+  "name": "my-world",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "signs": "node signs/signs.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "gsap": "3.15.1",
+    "camera-controls": "3.1.2",
+    "seedrandom": "3.0.5",
+    "normalize-wheel": "1.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@gltf-transform/core": "4.2.1",
+    "@gltf-transform/extensions": "4.2.1",
+    "@gltf-transform/functions": "4.2.1",
+    "fontkit": "3.1.1",
+    "sharp": "0.35.6"
+  }
+}

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My world | Banala A Jagadish</title>
+<meta name="description" content="Drive a small truck through the career, projects and skills of Banala A Jagadish, Senior UI/UX Designer.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d1721">
+<link rel="stylesheet" href="world.css">
+</head>
+<body>
+<!-- The 3D world. The words on its signs are in content.js; the words on the cards are below.
+     Built on Folio 2025 by Bruno Simon (MIT licence, see LICENSE-folio-2025.md). -->
+<main class="game"><canvas class="js-canvas" tabindex="-1" aria-label="A 3D world you drive a truck through. Every place in it is also listed under Places."></canvas></main>
+
+<div class="loading" role="status">
+  <p>Loading my world</p>
+  <progress max="100" value="0" aria-label="Loading"></progress>
+</div>
+
+<header class="bar">
+  <button type="button" class="exit" data-leave><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>Exit</button>
+  <nav aria-label="World">
+    <button type="button" class="late" data-open="places">Places</button>
+    <button type="button" class="late" data-open="controls">Controls</button>
+  </nav>
+</header>
+
+<section class="begin" hidden aria-labelledby="begin-title">
+  <h1 id="begin-title">How to drive</h1>
+  <dl class="keys with-keys">
+    <div><dt><span class="pad"><kbd class="up">↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span></dt><dd>Drive<small>or W A S D</small></dd></div>
+    <div><dt><kbd class="wide">Space</kbd></dt><dd>Brake</dd></div>
+    <div><dt><kbd>Shift</kbd></dt><dd>Go faster</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>Open a sign</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Exit to the main page</dd></div>
+  </dl>
+  <ul class="touch with-touch">
+    <li><b>Drive:</b> drag away from the truck. It follows your finger.</li>
+    <li><b>Brake:</b> hold the Brake button.</li>
+    <li><b>Open:</b> tap the sign you stop at.</li>
+    <li><b>Leave:</b> tap Exit, top left.</li>
+  </ul>
+  <button type="button" class="main" data-start>Start driving</button>
+</section>
+
+<!-- Always there while driving -->
+<dl class="legend" aria-label="Keys">
+  <div><dt><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>Drive</dd></div>
+  <div><dt><kbd>Space</kbd></dt><dd>Brake</dd></div>
+  <div><dt><kbd>Shift</kbd></dt><dd>Faster</dd></div>
+  <div><dt><kbd>Enter</kbd></dt><dd>Open</dd></div>
+  <div><dt><kbd>Esc</kbd></dt><dd>Exit</dd></div>
+</dl>
+
+<div class="race" role="group" aria-label="Race">
+  <button type="button" data-race="restart">Restart lap</button>
+  <button type="button" data-race="stop">Stop race</button>
+</div>
+
+<div class="js-touch-buttons">
+  <div class="js-overlay"></div>
+  <button type="button" class="js-button" data-name="previous">Previous</button>
+  <button type="button" class="js-button" data-name="open">Visit</button>
+  <button type="button" class="js-button" data-name="next">Next</button>
+  <button type="button" class="js-button" data-name="interact">Open</button>
+  <button type="button" class="js-button" data-name="unstuck">Turn the truck over</button>
+  <button type="button" class="js-button" data-name="close">Close</button>
+</div>
+<div class="pedals">
+  <button type="button" data-hold="boost">Faster</button>
+  <button type="button" data-hold="brake">Brake</button>
+</div>
+
+<div class="panels">
+  <section data-panel="controls" hidden aria-labelledby="p-controls">
+    <h2 id="p-controls" tabindex="-1">Controls</h2>
+    <dl class="keys with-keys">
+      <div><dt><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>Drive<small>or W A S D</small></dd></div>
+      <div><dt><kbd class="wide">Space</kbd></dt><dd>Brake<small>or B</small></dd></div>
+      <div><dt><kbd>Shift</kbd></dt><dd>Go faster</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Open a sign</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Jump</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>Back to the nearest start point</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Close a card, or exit</dd></div>
+    </dl>
+    <p class="with-keys note">Scroll to zoom. Drag to look around.</p>
+    <ul class="touch with-touch">
+      <li><b>Drive:</b> drag away from the truck. It follows your finger.</li>
+      <li><b>Jump:</b> tap the truck.</li>
+      <li><b>Brake and Faster:</b> hold the buttons.</li>
+      <li><b>Open:</b> tap the sign you stop at.</li>
+    </ul>
+    <button type="button" class="close" data-close>Close</button>
+  </section>
+
+  <section data-panel="places" hidden aria-labelledby="p-places">
+    <h2 id="p-places" tabindex="-1">Places</h2>
+    <ul class="places">
+      <li><button type="button" data-place="landing">Start<small>My name in big letters</small></button></li>
+      <li><button type="button" data-place="career">Career<small>A road from 2015 to today</small></button></li>
+      <li><button type="button" data-place="projects">Projects<small>Eight sites on one board</small></button></li>
+      <li><button type="button" data-open="all">All projects<small>The full list to read</small></button></li>
+      <li><button type="button" data-place="lab">Skills and tools<small>What I do and what I use</small></button></li>
+      <li><button type="button" data-place="highlights">Highlights<small>Projects, years and countries</small></button></li>
+      <li><button type="button" data-place="social">Contact<small>Email, phone, LinkedIn, resume</small></button></li>
+      <li><button type="button" data-place="circuit">Race track<small>One lap against the clock</small></button></li>
+      <li><button type="button" data-place="bowling">Bowling<small>The truck is the ball</small></button></li>
+    </ul>
+    <button type="button" class="close" data-close>Close</button>
+  </section>
+
+  <section data-panel="all" class="all" hidden aria-labelledby="p-all">
+    <h2 id="p-all" tabindex="-1">All projects</h2>
+    <div class="list">
+      <h3>AI and digital products</h3>
+      <ul>
+        <li><b>Voicelet.AI</b> AI voice agents for marketing, sales and support. <small>Website and branding deck</small></li>
+        <li><b>KloneME</b> One place for a family’s tasks, documents, health records and travel plans. <small>Website and app</small></li>
+        <li><b>Shounya Steward</b> A device that tracks home appliances and predicts energy needs. <small>Website</small></li>
+        <li><b>UMM Digital</b> The digital services company I work for now. <small>Website rebrand</small></li>
+      </ul>
+      <h3>Finance and trading</h3>
+      <ul>
+        <li><b>Licuido</b> Instant settlement for tokenized money market funds. <small>Website</small></li>
+        <li><b>XTR Global</b> Multi-asset trading for retail and institutional clients. <small>Website and pitch deck</small></li>
+        <li><b>XTR Edge</b> Trading capital and risk tools for skilled traders. <small>Website and pitch deck</small></li>
+        <li><b>XTR Prime</b> Trading on MT5 with transparent pricing. <small>Website and pitch deck</small></li>
+        <li><b>Initium</b> Strategic financial advisory and business solutions. <small>Website</small></li>
+      </ul>
+      <h3>Fashion, beauty and home</h3>
+      <ul>
+        <li><b>ENDA</b> Africa’s first performance sportswear brand. <small>Website for web and mobile, creative blog posts</small></li>
+        <li><b>Twins For Peace</b> Limited-edition luxury pieces rooted in Afro-Diasporic culture. <small>Website for web and mobile</small></li>
+        <li><b>NVH Studios</b> Parent company of ENDA, Twins For Peace and Zeferino. <small>Website for web and mobile</small></li>
+        <li><b>Kryolan</b> An academy for professional make-up and special effects. <small>Website for web and mobile</small></li>
+        <li><b>Embrace Diamonds</b> Gold and diamond jewellery. <small>Website</small></li>
+        <li><b>Patterns Living</b> Curtains, blinds and furnishing stores in Chennai. <small>Logo and brand identity</small></li>
+      </ul>
+      <h3>Health</h3>
+      <ul>
+        <li><b>Biocon Academy</b> Industry training for life science and pharmacy students. <small>Website</small></li>
+        <li><b>Liraglutide</b> A treatment for type 2 diabetes and weight management. <small>Website</small></li>
+        <li><b>Slimmer Meals</b> Fresh meal plans in the UK for people losing weight. <small>Website</small></li>
+        <li><b>Weight Loss Pharmacy</b> A registered UK pharmacy for weight management. <small>Website</small></li>
+        <li><b>London Slimming Clinic</b> Medical weight management with ongoing support. <small>Website</small></li>
+        <li><b>Mayfair</b> Prescription weight-loss treatment. <small>Website</small></li>
+      </ul>
+      <h3>Education</h3>
+      <ul>
+        <li><b>Brighter LaunchPad</b> A safe, inclusive place for children to explore and learn. <small>Website</small></li>
+        <li><b>Launchpad</b> An early years and K-12 school. <small>Website</small></li>
+        <li><b>Color Pencil</b> Learning apps, flashcards and Vedic maths books. <small>Website</small></li>
+        <li><b>Play Pixo</b> A learning app for children, by Color Pencil. <small>Website</small></li>
+        <li><b>Amazech</b> Flexible digital learning for students. <small>Website</small></li>
+      </ul>
+      <h3>Gaming</h3>
+      <ul>
+        <li><b>Ace Win Chip</b> Skill games with free and paid competitions. <small>Website</small></li>
+        <li><b>God of Games</b> Online games. <small>Website</small></li>
+        <li><b>Victory 18</b> Online games with daily cash prizes. <small>Website</small></li>
+        <li><b>Gully Games</b> Online games with daily cash prizes. <small>Website</small></li>
+        <li><b>Lucky Bastard</b> Online games with daily cash prizes. <small>Website</small></li>
+        <li><b>Don’t Play</b> Online games with daily cash prizes. <small>Website</small></li>
+      </ul>
+      <h3>Travel and moving abroad</h3>
+      <ul>
+        <li><b>Storytrails</b> Audio tours that know where you are. <small>Website</small></li>
+        <li><b>Spice Safari</b> Tailor-made travel in Sri Lanka. <small>Website</small></li>
+        <li><b>Wise Lane</b> Citizenship by investment for families. <small>Website and branding deck</small></li>
+        <li><b>Green China Arab</b> Company setup in the UAE, from licensing to visas and tax. <small>Website</small></li>
+      </ul>
+      <h3>Space, energy and public life</h3>
+      <ul>
+        <li><b>Agnikul Cosmos</b> Launch vehicles for small satellites. <small>Website</small></li>
+        <li><b>CPCL</b> Chennai Petroleum Corporation Limited, an IndianOil group company. <small>Website revamp</small></li>
+        <li><b>O. P. Ravindhranath</b> Member of Parliament for Theni, 2019 to 2024. <small>Website</small></li>
+      </ul>
+      <h3>Elixir Global and its companies</h3>
+      <p>Elixir Global, S2, Kyyte, HROPAL, Elixir Books, Elixir Filings, Elixir POS, FISST Academy, Finsol, VPRC, SkillsDA, Trans Neuron Technologies, Atlanta Lightning.</p>
+      <ul>
+        <li><b>Web pages</b> Elixir Global inner pages, Kyyte help and inner pages, Elixir Filings home page.</li>
+        <li><b>Campaigns</b> Event, webinar and social posts, carousels, and ads for Meta, Facebook and Instagram.</li>
+        <li><b>Documents</b> White papers, brochures, battle cards, company decks, blog banners, business and ID cards.</li>
+        <li><b>Partnership posts</b> With SAP, Microsoft, AWS, Anthropic, Snowflake, Salesforce, ServiceNow, Dell and more.</li>
+        <li><b>Cricket</b> Flyers and posts for Atlanta Lightning, the Minor League Cricket team Elixir sponsored.</li>
+      </ul>
+    </div>
+    <button type="button" class="close" data-close>Close</button>
+  </section>
+
+  <section data-panel="skills" hidden aria-labelledby="p-skills">
+    <h2 id="p-skills" tabindex="-1">Skills</h2>
+    <ul class="tags"><li>UX strategy</li><li>User research</li><li>Information architecture</li><li>User flows</li><li>Prototyping</li><li>Interaction design</li><li>Design systems</li></ul>
+    <button type="button" class="close" data-close>Close</button>
+  </section>
+
+  <section data-panel="tools" hidden aria-labelledby="p-tools">
+    <h2 id="p-tools" tabindex="-1">Tools</h2>
+    <h3>Design</h3>
+    <ul class="tags"><li>Figma</li><li>Adobe XD</li><li>Illustrator</li><li>Photoshop</li><li>Canva</li><li>Wix Studio</li></ul>
+    <h3>AI</h3>
+    <ul class="tags"><li>Figma AI and Figma Make</li><li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>Copilot</li><li>Magnific AI</li></ul>
+    <button type="button" class="close" data-close>Close</button>
+  </section>
+
+  <section data-panel="highlights" hidden aria-labelledby="p-highlights">
+    <h2 id="p-highlights" tabindex="-1">Highlights</h2>
+    <dl class="facts">
+      <div><dt>45+</dt><dd>projects: 30+ at UMM Digital and 15+ at mTouch Labs</dd></div>
+      <div><dt>3.5+</dt><dd>years of UI/UX design</dd></div>
+    </dl>
+    <p>Clients in India, USA, UK, France, UAE, Africa and Sri Lanka.</p>
+    <button type="button" class="main" data-open="all">See all projects</button>
+    <button type="button" class="close" data-close>Close</button>
+  </section>
+
+  <section data-panel="contact" hidden aria-labelledby="p-contact">
+    <h2 id="p-contact" tabindex="-1">Get in touch</h2>
+    <ul class="ways">
+      <li><a href="mailto:jagadishbanala.n@gmail.com">jagadishbanala.n@gmail.com</a></li>
+      <li><a href="tel:+918309573125">+91 83095 73125</a></li>
+      <li><a href="https://www.linkedin.com/in/banala-a-jagadish" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+      <li><a href="../assets/Jagadish_Banala_UI_UX_Designer_Resume.pdf" download>Download my resume</a></li>
+    </ul>
+    <button type="button" class="close" data-close>Close</button>
+  </section>
+
+  <section data-panel="credits" hidden aria-labelledby="p-credits">
+    <h2 id="p-credits" tabindex="-1">Behind the scenes</h2>
+    <p>This world is built on <a href="https://github.com/brunosimon/folio-2025" target="_blank" rel="noopener">Folio 2025 by Bruno Simon<span class="sr"> (opens in a new tab)</span></a>, which he shares under the MIT licence. The name, signs, boards, career road and highlights were made for this portfolio.</p>
+    <p>It uses Three.js, Rapier and GSAP. The hand-drawn lettering is Amatic SC.</p>
+    <button type="button" class="close" data-close>Close</button>
+  </section>
+</div>
+
+<section class="failed" role="alert">
+  <h1>The 3D world can’t run here</h1>
+  <p>This browser or device doesn’t support it. The same resume is on the main page as text.</p>
+  <button type="button" class="main" data-text>Read it as text</button>
+</section>
+
+<script>
+// Exit works while the world loads, and also when it can't run
+(() => {
+  const root = document.documentElement
+  window.leaveWorld = type => {
+    if (parent !== window) parent.postMessage({ from: 'my-world', type }, '*')
+    else location.href = '../index.html#world'
+  }
+  if (parent !== window) parent.postMessage({ from: 'my-world', type: 'here' }, '*')
+  addEventListener('click', event => {
+    if (event.target.closest('[data-leave]')) leaveWorld('exit')
+    if (event.target.closest('[data-text]')) leaveWorld('text')
+  })
+  addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !root.classList.contains('is-ready')) leaveWorld('exit')
+  })
+  const failed = () => root.classList.contains('is-ready') || root.classList.add('is-failed')
+  addEventListener('error', failed)
+  addEventListener('unhandledrejection', failed)
+  if (matchMedia('(hover: none) and (pointer: coarse)').matches) root.classList.add('is-mode-touch')
+})()
+</script>
+<script src="content.js"></script>
+<script src="world-files.js"></script>
+<script src="world.js"></script>
+</body>
+</html>
