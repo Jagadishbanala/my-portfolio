@@ -52,14 +52,12 @@ export class Ui
         this.events.trigger('close', [ name ])
     }
 
-    /** Web pages open in a new tab, files download */
+    /** Web pages and the resume open in a new tab */
     follow(url)
     {
         const link = document.createElement('a')
         link.href = url
-        if(url.endsWith('.pdf'))
-            link.download = ''
-        else if(url.startsWith('http'))
+        if(url.startsWith('http') || url.endsWith('.pdf'))
         {
             link.target = '_blank'
             link.rel = 'noopener'
